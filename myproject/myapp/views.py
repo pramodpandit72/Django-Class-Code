@@ -768,29 +768,29 @@ def blogpost_detail(request,id):
     post = Blogpost.objects.get(id=id)
     return render(request, 'blogpost_details.html',{'post':post})
 
-# def set_cookie(request):
-#     response = HttpResponse("Cookie has been set")
-#     response.set_cookie('email', 'rahul@gmail.com', max_age=15)
-#     return response
-
-# def get_cookie(request):
-#     value = request.COOKIES.get('email')
-#     return HttpResponse(f'The cookie value is {value}')
-
-
 def set_cookie(request):
     response = HttpResponse("Cookie has been set")
     response.set_cookie('email', 'rahul@gmail.com', max_age=15)
-    response.set_cookie('username','Rahul')
     return response
 
 def get_cookie(request):
-    value1 = request.COOKIES.get('email')
-    value2 = request.COOKIES.get('username')
-    if(value1 or value2):
-        return HttpResponse(f'The cookie value is {value1} and {value2}')
-    else:
-        return HttpResponse("Not even a single cookie is available")
+    value = request.COOKIES.get('email')
+    return HttpResponse(f'The cookie value is {value}')
+
+
+# def set_cookie(request):
+#     response = HttpResponse("Cookie has been set")
+#     response.set_cookie('email', 'rahul@gmail.com', max_age=15)
+#     response.set_cookie('username','Rahul')
+#     return response
+
+# def get_cookie(request):
+#     value1 = request.COOKIES.get('email')
+#     value2 = request.COOKIES.get('username')
+#     if(value1 or value2):
+#         return HttpResponse(f'The cookie value is {value1} and {value2}')
+#     else:
+#         return HttpResponse("Not even a single cookie is available")
 
 
 def cookieview1(request):
@@ -817,7 +817,7 @@ def set_session(request):
     request.session['username'] = 'rahul'
     request.session['email'] = 'rahul@gmail.com'
     request.session.set_expiry(10)
-    return HttpResponse("Session aet successfully")
+    return HttpResponse("Session set successfully")
 
 def get_session(request):
     username = request.session.get('username','Guest')
